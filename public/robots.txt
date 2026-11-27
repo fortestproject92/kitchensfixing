@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kitchen-dammam.com/sitemap-index.xml
+Sitemap: https://kitchensfixing.com/sitemap-index.xml
