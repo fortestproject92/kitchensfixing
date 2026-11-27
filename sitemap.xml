@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- Home -->
+  <url>
+    <loc>https://www.kitchensfixing.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.kitchensfixing.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kitchensfixing.com/en/"/>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- About -->
+  <url>
+    <loc>https://www.kitchensfixing.com/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.kitchensfixing.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kitchensfixing.com/en/about/"/>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Services -->
+  <url>
+    <loc>https://www.kitchensfixing.com/services/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.kitchensfixing.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kitchensfixing.com/en/services/"/>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Gallery -->
+  <url>
+    <loc>https://www.kitchensfixing.com/gallery/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.kitchensfixing.com/gallery/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kitchensfixing.com/en/gallery/"/>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Areas -->
+  <url>
+    <loc>https://www.kitchensfixing.com/areas/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.kitchensfixing.com/areas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kitchensfixing.com/en/areas/"/>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog -->
+  <url>
+    <loc>https://www.damamkitchen.com/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.damamkitchen.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.damamkitchen.com/en/blog/"/>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Testimonials -->
+  <url>
+    <loc>https://www.kitchensfixing.com/testimonials/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.kitchensfixing.com/testimonials/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kitchensfixing.com/en/testimonials/"/>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- FAQ -->
+  <url>
+    <loc>https://www.kitchensfixing.com/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.kitchensfixing.com/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kitchensfixing.com/en/faq/"/>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Contact -->
+  <url>
+    <loc>https://www.kitchensfixing.com/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.kitchensfixing.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.kitchensfixing.com/en/contact/"/>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+</urlset>
