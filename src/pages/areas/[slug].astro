@@ -1,0 +1,183 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import OptimizedImage from '../../components/OptimizedImage.astro';
+import { districtsData } from '../../data/districtsData';
+import { siteData } from '../../data/siteData';
+
+export async function getStaticPaths() {
+  return districtsData.map(d => ({ params: { slug: d.slug } }));
+}
+
+const { slug } = Astro.params;
+const district = districtsData.find(d => d.slug === slug)!;
+
+const title = `فني مطابخ ${district.name} | تركيب وصيانة ${siteData.phoneDisplay}`;
+const description = `خدمات تركيب وصيانة وفك مطابخ في ${district.name} بالدمام. ${district.issue}. معاينة فورية وضمان معتمد. اتصل ${siteData.phoneDisplay}`;
+
+const breadcrumbs = [
+  { name: "مناطق الخدمة", url: "/areas/" },
+  { name: district.name, url: `/areas/${district.slug}/` }
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": `تركيب وصيانة مطابخ ${district.name}`,
+  "serviceType": "صيانة وتركيب مطابخ",
+  "description": description,
+  "areaServed": {
+    "@type": "City",
+    "name": "الدمام",
+    "containedInPlace": { "@type": "Country", "name": "المملكة العربية السعودية" }
+  },
+  "provider": {
+    "@type": "HomeAndConstructionBusiness",
+    "name": siteData.shortTitle,
+    "telephone": siteData.phoneInternational,
+    "url": siteData.url,
+    "image": `${siteData.url}/img/logo-mark-360.jpg`
+  },
+  "offers": {
+    "@type": "Offer",
+    "availability": "https://schema.org/InStock",
+    "areaServed": `${district.name}، الدمام`
+  },
+  "url": `${siteData.url}/areas/${district.slug}/`
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": breadcrumbs.map((crumb, i) => ({
+    "@type": "ListItem",
+    "position": i + 1,
+    "name": crumb.name,
+    "item": `${siteData.url}${crumb.url}`
+  }))
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": district.faq.map(item => ({
+    "@type": "Question",
+    "name": item.q,
+    "acceptedAnswer": { "@type": "Answer", "text": item.a }
+  }))
+};
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  breadcrumbs={breadcrumbs}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="page-header">
+    <div class="container text-center">
+      <span class="section-badge">خدمة سريعة في {district.name}</span>
+      <h1 class="page-title">فني مطابخ {district.name} بالدمام</h1>
+      <p class="page-lead">{district.issue}. نصلك في {district.name} خلال دقائق لمعاينة مطبخك وتقديم حل عملي بضمان معتمد.</p>
+    </div>
+  </section>
+
+  <section class="section district-section">
+    <div class="container">
+      <div class="district-grid">
+        <div class="district-content">
+          <h2>لماذا تحتاج {district.name} إلى فني مطابخ متخصص؟</h2>
+          <p>يعد {district.name} من {district.stock}، ولهذا فإن مشاكل المطابخ هنا ليست عشوائية بل تتبع نمطاً محدداً: <strong>{district.issue}</strong>. تجاهل هذا النمط يعني إصلاحات متكررة ومصاريف إضافية.</p>
+
+          <h2>النصيحة العملية لأهالي {district.name}</h2>
+          <p>{district.tip}. هذا التدخل البسيط يطيل عمر المطبخ ويقلل من الأعطال المفاجئة.</p>
+
+          <h2>الخدمات الأكثر طلباً في {district.name}</h2>
+          <ul class="district-services-list">
+            {district.services.map(s => <li>{s}</li>)}
+          </ul>
+
+          <div class="cta-box">
+            <h3>هل تبحث عن فني مطابخ في {district.name}؟</h3>
+            <p>اتصل بنا الآن على <a href={`tel:${siteData.phoneInternational}`}>{siteData.phoneDisplay}</a> أو راسلنا على واتساب. معاينة سريعة وأسعار واضحة.</p>
+            <div class="cta-actions">
+              <a href={`tel:${siteData.phoneInternational}`} class="btn btn-primary">اتصل الآن</a>
+              <a href={siteData.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">واتساب</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="district-sidebar">
+          <div class="district-card-img">
+            <OptimizedImage src={district.hero} alt={`خدمات مطابخ ${district.name}`} loading="lazy" />
+          </div>
+          <div class="district-info-card">
+            <h3>نطاق الخدمة</h3>
+            <p>نغطي {district.name} وكافة أحياء الدمام والخبر والظهران وسيهات والقطيف.</p>
+          </div>
+          <div class="district-info-card">
+            <h3>أوقات العمل</h3>
+            <p>{siteData.openingHours}</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq-section">
+    <div class="container">
+      <h2 class="section-title text-center">أسئلة شائعة عن مطابخ {district.name}</h2>
+      <div class="faq-list">
+        {district.faq.map(item => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</MainLayout>
+
+<style>
+  .district-section { background: var(--color-bg); }
+  .district-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .district-content { background: #fff; padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border); }
+  .district-content h2 { font-size: 1.35rem; margin: 1.5rem 0 0.75rem; color: var(--color-dark); }
+  .district-content h2:first-child { margin-top: 0; }
+  .district-content p { color: var(--color-text-muted); line-height: 1.75; margin-bottom: 1rem; }
+  .district-services-list { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+  .district-services-list li {
+    padding: 0.6rem 0.8rem; margin-bottom: 0.5rem; background: var(--color-surface-alt);
+    border-radius: var(--radius-sm); border-right: 3px solid var(--color-primary);
+  }
+  .cta-box {
+    background: linear-gradient(135deg, var(--color-dark), var(--color-dark-light));
+    color: #fff; padding: 1.75rem; border-radius: var(--radius-lg); margin-top: 1.5rem;
+  }
+  .cta-box h3 { color: #fff; margin-bottom: 0.75rem; }
+  .cta-box p { color: #cbd5e1; margin-bottom: 1.25rem; }
+  .cta-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .district-sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+  .district-card-img { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-border); }
+  .district-info-card { background: #fff; padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); }
+  .district-info-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--color-dark); }
+  .district-info-card p { color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6; }
+  .faq-list { max-width: 800px; margin-inline: auto; }
+  .faq-item { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-md); margin-bottom: 0.75rem; padding: 1rem 1.25rem; }
+  .faq-item summary { font-weight: 700; color: var(--color-dark); cursor: pointer; }
+  .faq-item p { color: var(--color-text-muted); margin-top: 0.75rem; line-height: 1.7; }
+  @media (max-width: 900px) {
+    .district-grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+import { imgManifest } from '../data/imgManifest';
+
+export interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low';
+  decoding?: 'async' | 'sync' | 'auto';
+  sizes?: string;
+}
+
+const { src, alt, class: className, loading = 'lazy', fetchpriority, decoding = 'async', sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw' } = Astro.props;
+
+const slugMap: Record<string, string> = {
+  '/images/hero-kitchen.jpg': 'kitchen-dammam-hero',
+  '/images/kitchen-installation.jpg': 'kitchen-installation-dammam',
+  '/images/kitchen-maintenance.jpg': 'kitchen-maintenance-dammam',
+  '/images/kitchen-marble.jpg': 'kitchen-marble-dammam',
+  '/images/kitchen-luxury-white.jpg': 'luxury-white-kitchen-dammam',
+  '/images/kitchen-island.jpg': 'kitchen-island-dammam',
+  '/images/fani-matabikh-dammam.jpg': 'kitchen-technician-dammam',
+  '/images/logo-full.jpg': 'brand-logo-full',
+  '/images/logo-card.jpg': 'brand-card',
+  '/images/logo-emblem-gold-bg.jpg': 'brand-emblem',
+};
+
+const slug = slugMap[src];
+const info = imgManifest[slug];
+
+if (!info) {
+  throw new Error(`OptimizedImage: unknown source "${src}". Add it to slugMap.`);
+}
+
+const available = [400, 600, 900, 1400].filter(w => w <= info.srcW || info.srcW >= 400);
+const largest = available[available.length - 1];
+
+const srcset = (fmt: 'webp' | 'jpg') => available.map(w => `/img/${slug}-${w}.${fmt} ${w}w`).join(', ');
+const fallback = `/img/${slug}-${Math.min(900, largest)}.jpg`;
+const lcpWidth = Math.min(900, largest);
+---
+
+<picture>
+  <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+  <source type="image/jpeg" srcset={srcset('jpg')} sizes={sizes} />
+  <img
+    src={fallback}
+    srcset={srcset('jpg')}
+    sizes={sizes}
+    alt={alt}
+    width={info[lcpWidth].w}
+    height={info[lcpWidth].h}
+    class={className}
+    loading={loading}
+    decoding={decoding}
+    fetchpriority={fetchpriority}
+  />
+</picture>
